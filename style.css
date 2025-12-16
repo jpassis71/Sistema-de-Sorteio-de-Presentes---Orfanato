@@ -1,0 +1,223 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, 
+                color 0.3s ease, 
+                box-shadow 0.3s ease, 
+                transform 0.3s ease, 
+                border-color 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e3f2fd 0%, #e8f5e9 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #2e3a3a;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.header {
+    text-align: center;
+    color: #1e88e5;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.header .subtitle {
+    font-size: 1.05rem;
+    color: #2e7d32;
+}
+
+.tabs-navigation {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px 20px;
+    background: #e3f2fd;
+    color: #1e88e5;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tab-btn:hover {
+    background: #c8e6c9;
+    color: #2e7d32;
+    transform: translateY(-2px);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #1e88e5, #2e7d32);
+    color: white;
+    transform: scale(1.03);
+}
+
+.tab-content {
+    display: none;
+    animation: fadeSlide 0.5s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.form-section {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    margin-bottom: 30px;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.text-input,
+.select-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #cfd8dc;
+    border-radius: 10px;
+}
+
+.text-input:focus,
+.select-input:focus {
+    border-color: #1e88e5;
+    box-shadow: 0 0 0 4px rgba(30, 136, 229, 0.15);
+}
+
+.checkbox-input,
+.radio-input {
+    accent-color: #2e7d32;
+}
+
+.btn-primary,
+.btn-raffle,
+.btn-secondary {
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+}
+
+.btn-primary,
+.btn-raffle {
+    background: linear-gradient(135deg, #1e88e5, #2e7d32);
+    color: white;
+    box-shadow: 0 6px 20px rgba(30, 136, 229, 0.3);
+}
+
+.btn-primary:hover,
+.btn-raffle:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(30, 136, 229, 0.4);
+}
+
+.btn-primary:active,
+.btn-raffle:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background: #2e7d32;
+    color: white;
+    margin-top: 20px;
+}
+
+.btn-secondary:hover {
+    background: #1b5e20;
+    transform: translateY(-2px);
+}
+
+.btn-delete {
+    background: #d32f2f;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.btn-delete:hover {
+    background: #b71c1c;
+    transform: scale(1.05);
+}
+
+.gifts-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.gift-card {
+    background: linear-gradient(135deg, #e3f2fd, #e8f5e9);
+    border-radius: 14px;
+    padding: 20px;
+    border-left: 6px solid #2e7d32;
+}
+
+.gift-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.result-container,
+.instructions-container,
+.error-container {
+    animation: fadeSlide 0.5s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.footer {
+    text-align: center;
+    color: #1e88e5;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .tabs-navigation {
+        flex-direction: column;
+    }
+
+    .gifts-list {
+        grid-template-columns: 1fr;
+    }
+}

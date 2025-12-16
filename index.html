@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteio de Presentes - Orfanato</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Sorteio de Presentes - Orfanato</h1>
+            <p class="subtitle">Distribuição justa e adequada para as crianças</p>
+        </header>
+
+       
+        <div class="tabs-navigation">
+            <button class="tab-btn active" data-tab="admin">Gerenciar Presentes</button>
+            <button class="tab-btn" data-tab="raffle">Realizar Sorteio</button>
+        </div>
+
+        <main class="main-content">
+            <section id="admin" class="tab-content active">
+                <div class="admin-container">
+                    <h2>Cadastro de Presentes</h2>
+                    
+                    <div class="form-section">
+                        <h3>Adicionar Novo Presente</h3>
+                        
+                        <div class="form-group">
+                            <label for="giftName">Nome do Presente:</label>
+                            <input type="text" id="giftName" class="text-input" placeholder="Ex: Boneca, Carrinho, Livro...">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Faixas Etárias Compatíveis:</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="ageRange" value="2-3" class="checkbox-input">
+                                    <span>2-3 anos</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="ageRange" value="4-5" class="checkbox-input">
+                                    <span>4-5 anos</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="ageRange" value="6-7" class="checkbox-input">
+                                    <span>6-7 anos</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="ageRange" value="8-9" class="checkbox-input">
+                                    <span>8-9 anos</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="ageRange" value="10-11" class="checkbox-input">
+                                    <span>10-11 anos</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="ageRange" value="12-14" class="checkbox-input">
+                                    <span>12-14 anos</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sexo:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="masculino" class="radio-input">
+                                    <span>Masculino</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="feminino" class="radio-input">
+                                    <span>Feminino</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="unissex" class="radio-input">
+                                    <span>Unissex</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button id="addGiftBtn" class="btn-primary">Adicionar Presente</button>
+                    </div>
+
+                    <div class="gifts-list-section">
+                        <h3>Presentes Cadastrados (<span id="giftCount">0</span>)</h3>
+                        <div id="giftsList" class="gifts-list">
+                            <p class="empty-message">Nenhum presente cadastrado ainda. Adicione presentes para começar!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="raffle" class="tab-content">
+                <div class="raffle-container">
+                    <h2>Realizar Sorteio</h2>
+                    
+                    <div class="form-section">
+                        <h3>Selecione os Dados da Criança</h3>
+                        
+                        <div class="form-group">
+                            <label for="ageRange">Faixa Etária:</label>
+                            <select id="ageRange" class="select-input">
+                                <option value="">-- Selecione uma faixa etária --</option>
+                                <option value="2-3">2 a 3 anos</option>
+                                <option value="4-5">4 a 5 anos</option>
+                                <option value="6-7">6 a 7 anos</option>
+                                <option value="8-9">8 a 9 anos</option>
+                                <option value="10-11">10 a 11 anos</option>
+                                <option value="12-14">12 a 14 anos</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sexo:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="childGender" value="masculino" class="radio-input">
+                                    <span>Masculino</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="childGender" value="feminino" class="radio-input">
+                                    <span>Feminino</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button id="raffleBtn" class="btn-raffle">Sortear Presente</button>
+                    </div>
+
+                   
+                    <div id="resultContainer" class="result-container hidden">
+                        <h2>🎉 Presente Sorteado!</h2>
+                        <div class="result-box">
+                            <p class="result-label">Presente:</p>
+                            <p id="resultGift" class="result-gift"></p>
+                            <p class="result-info" id="resultInfo"></p>
+                        </div>
+                        <button id="newRaffleBtn" class="btn-secondary">Novo Sorteio</button>
+                    </div>
+
+                    <!-- MENSAGEM DE ERRO -->
+                    <div id="errorContainer" class="error-container hidden">
+                        <h2>⚠️ Aviso</h2>
+                        <p id="errorMessage"></p>
+                        <button id="closeErrorBtn" class="btn-secondary">Fechar</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; Sistema de Sorteio de Presentes</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
